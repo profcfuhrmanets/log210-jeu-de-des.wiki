@@ -94,3 +94,5 @@ describe("Cours", () =>
     });
 });
 ```
+
+Pour plus d'informations, voir [la documentation d'ExpressJS](https://expressjs.com/en/guide/routing.html)
