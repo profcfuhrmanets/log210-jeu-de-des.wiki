@@ -1,1 +1,5 @@
-Welcome to the log210-jeu-de-des-node-express-ts wiki!
+Bienvenue au wiki du squelette!
+
+# Liste des antipatrons
+
+* [Vue sans route d'API](Vue-sans-route-d'API)
