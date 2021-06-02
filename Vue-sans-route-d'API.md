@@ -1,6 +1,4 @@
-# Vue sans route d'API
-
-## Mise en situation
+# Mise en situation
 
 Vous avez besoin d'afficher des informations à l'utilisateur (ex.: tous les cours d'un enseignant). Vous créez une route qui appelle l'opération système appropriée et qui retourne une vue. Un test vérifie que la route fonctionne (code `HTTP` 200) et qu'elle retourne du contenu en `HTML`.
 
@@ -43,13 +41,13 @@ describe("Cours", () =>
 });
 ```
 
-## Le problème
+# Le problème
 
 Le test ne permet pas de vérifier que les bonnes informations sont retournées. Dans votre code, il y a peut-être une erreur qui affiche les cours d'un autre enseignant ou même de tous les enseignants. Vérifier la présence des informations dans le contenu `HTML` n'est pas une bonne solution. Un test d'interface utilisateur est long à réaliser et devra être modifié dès que l'interface sera modifiée (cela peut arriver régulièrement).
 
 Aussi, il n'est pas possible de fournir, optionnellement, un API public à des tiers puisque les informations brutes (en `JSON`) ne sont pas disponibles. Les extraire du contenu `HTML` n'est pas une bonne solution, comme expliqué précédemment.
 
-## La solution
+# La solution
 
 Une route d'API qui retourne les informations brutes ainsi que les tests appropriées (qui valident les informations retournées) doivent être ajoutés en plus de la vue. Cela permet de valider que l'opération système `obtenirCours` retourne les bonnes informations et d'ouvrir l'API à des tiers.
 
