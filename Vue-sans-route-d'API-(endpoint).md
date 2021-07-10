@@ -14,11 +14,11 @@ Le code du routeur qui retourne la vue :
  */
 public obtenirCours(req: Request, res: Response, next: NextFunction)
 {
-    let enseignant = req.params.enseignant;
+    const enseignantId = req.params.enseignantId;
     
     try
     {
-        let cours = this.obtenirCours(enseignant);
+        const cours = this.controleurCours.obtenirCours(enseignantId);
         res.render("listeCours", {"cours": cours});
     }
     catch (error)
@@ -35,7 +35,7 @@ Le test de la route qui retourne la vue :
 // enseignant est une variable qui contient l'identifiant de l'enseignant
 describe("Cours", () =>
 {
-    it("Tous les cours d'un enseignant s'affichent", async () =>
+    test("Tous les cours d'un enseignant s'affichent", async () =>
     {
         const response = await request.get("/cours/" + enseignant);
         
@@ -63,11 +63,11 @@ Le code de la route d'API :
  */
 public obtenirCours(req: Request, res: Response, next: NextFunction)
 {
-    let enseignant = req.params.enseignant;
+    const enseignantId = req.params.enseignantId;
     
     try
     {
-        let cours = this.obtenirCours(enseignant);
+        const cours = this.controleurCours.obtenirCours(enseignantId);
         res.response({"cours": cours});
     }
     catch (error)
@@ -84,7 +84,7 @@ Le test de la route d'API :
 // cours1, cours2 et cours3 sont des objets JavaScript qui contiennent les informations de trois cours
 describe("Cours", () =>
 {
-    it("Tous les cours d'un enseignant sont retournés", async () =>
+    test("Tous les cours d'un enseignant sont retournés", async () =>
     {
         const response = await request.get("api/v1/cours/" + enseignant);
         
